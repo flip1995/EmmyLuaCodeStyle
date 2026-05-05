@@ -48,7 +48,8 @@ project(uriparser
 add_library(uriparser STATIC)
 
 target_include_directories(uriparser PUBLIC
-	${uriparser_SOURCE_DIR}/include
+	$<BUILD_INTERFACE:${uriparser_SOURCE_DIR}/include>
+	$<INSTALL_INTERFACE:include>
 	PRIVATE
 	${uriparser_SOURCE_DIR}/src
 )
@@ -57,12 +58,18 @@ target_include_directories(uriparser PUBLIC
 #
 target_sources(uriparser
 	PUBLIC
-    ${uriparser_SOURCE_DIR}/include/uriparser/UriBase.h
-    ${uriparser_SOURCE_DIR}/include/uriparser/UriDefsAnsi.h
-    ${uriparser_SOURCE_DIR}/include/uriparser/UriDefsConfig.h
-    ${uriparser_SOURCE_DIR}/include/uriparser/UriDefsUnicode.h
-    ${uriparser_SOURCE_DIR}/include/uriparser/Uri.h
-    ${uriparser_SOURCE_DIR}/include/uriparser/UriIp4.h
+    $<BUILD_INTERFACE:${uriparser_SOURCE_DIR}/include/uriparser/UriBase.h>
+    $<BUILD_INTERFACE:${uriparser_SOURCE_DIR}/include/uriparser/UriDefsAnsi.h>
+    $<BUILD_INTERFACE:${uriparser_SOURCE_DIR}/include/uriparser/UriDefsConfig.h>
+    $<BUILD_INTERFACE:${uriparser_SOURCE_DIR}/include/uriparser/UriDefsUnicode.h>
+    $<BUILD_INTERFACE:${uriparser_SOURCE_DIR}/include/uriparser/Uri.h>
+    $<BUILD_INTERFACE:${uriparser_SOURCE_DIR}/include/uriparser/UriIp4.h>
+    $<INSTALL_INTERFACE:include/uriparser/UriBase.h>
+    $<INSTALL_INTERFACE:include/uriparser/UriDefsAnsi.h>
+    $<INSTALL_INTERFACE:include/uriparser/UriDefsConfig.h>
+    $<INSTALL_INTERFACE:include/uriparser/UriDefsUnicode.h>
+    $<INSTALL_INTERFACE:include/uriparser/Uri.h>
+    $<INSTALL_INTERFACE:include/uriparser/UriIp4.h>
     PRIVATE
     ${uriparser_SOURCE_DIR}/src/UriCommon.c
     ${uriparser_SOURCE_DIR}/src/UriCommon.h

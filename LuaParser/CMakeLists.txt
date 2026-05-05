@@ -7,7 +7,8 @@ add_library(LuaParser STATIC)
 add_dependencies(LuaParser Util)
 
 target_include_directories(LuaParser PUBLIC
-        include
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:include>
         PRIVATE
         src
 )

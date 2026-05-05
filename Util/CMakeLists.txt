@@ -7,7 +7,8 @@ add_subdirectory(${LuaCodeStyle_SOURCE_DIR}/3rd/uriparser uriparser.out)
 add_library(Util STATIC)
 
 target_include_directories(Util PUBLIC
-        include
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:include>
         PRIVATE
         src
         ${LuaCodeStyle_SOURCE_DIR}/3rd/uriparser/include

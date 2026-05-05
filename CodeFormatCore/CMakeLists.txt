@@ -8,7 +8,8 @@ add_dependencies(CodeFormatCore LuaParser Util)
 
 target_include_directories(CodeFormatCore
         PUBLIC
-        include
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:include>
         PRIVATE
         src
 )
